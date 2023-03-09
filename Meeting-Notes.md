@@ -4,8 +4,26 @@ Documenting progress and issues from each week and planning tasks for the follow
 ### Quick reference
 #### 2023
 [03/02/2023](#03-02-2023)
+[03/09/2023](#03-09-2023)
 
 # Full Notes
+## 03-09-2023
+### Summary of last week's activities
+#### Ethan
+
+#### Will
+
+#### Rafia
+
+#### Alec
+GWDATAFIND_SERVER=ldrslave.ldas.ligo-la.caltech.edu:80
+
+### Plans for next week
+Inference runs on current `main` using HP search outputs, answer questions wrt correlation bw val and test scores
+Vizapp updates to new API and with new data analyses
+Finish scaled out inference
+Autoencoders for BNS
+
 ## 03-02-2023
 ### Summary of last week's activities
 #### Ethan
