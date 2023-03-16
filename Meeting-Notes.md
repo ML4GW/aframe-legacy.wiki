@@ -7,7 +7,34 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [03/09/2023](#03-09-2023)
 
+[03/16/2023](#03-16-2023)
+
 # Full Notes
+## 03-16-2023
+### Summary of last week's activities
+
+Not much progress to report, competing projects and LVK meeting getting in the way. Most important changes are fixes to AUROC calculation, background data loading, sensitivity calculation, and visualization app contained in [#318](../../pull/318) and [Will's PR against that branch](https://github.com/alecgunny/BBHNet/pull/3/files).
+
+- New inference API now working, just need to integrate with Ethan's condor code to distribute.
+- Will ran existing pipeline using old SNR sampling scheme and model was able to achieve sensitive volume of around 1700 Mpc on current smaller test set, which is really impressive, beating results from [this paper](https://arxiv.org/abs/2211.01520) presented at LVK this week. (though obviously at lower confidence given the amount of background used).
+- Will has also begun adding a lot of text to the paper, which folks should take a look at when they have a chance.
+
+### Plans for next week
+Current status of path to publication:
+- Merge fixes to training pipeline/sensitive volume calculation
+- Re-run HP search with LogNormal distribution, get sensitive volume measurement on current smaller test set
+    - Run inference with a couple different HP settings to evaluate correlation with validation AUROC
+    - If not great, implement new timeslide-based AUROC
+- Finish distributed inference PR
+    - Do a full run w/ month-year of background
+    - Use this as a higher confidence result that we can use to start seriously putting paper together
+- Once paper writing is underway, look at possible additional training improvements
+    - SNR scheduling following the example of the LVK paper reference above. Start with higher SNR distribution to get the network in a good area of parameter space, then temper to "true" distribution through the course of training
+    - Injection augmentation: in order to get the network to learn that signals in both IFOs must be both coincident and coherent, randomly zero-out the projected waveform of one IFO pre-injection (looks like a BBH but isn't coincident), and randomly swap one IFO from some pairs of injected waveforms (coincident things that like BBHs, but aren't coherent). Mark these augmented waveforms as 0s.
+
+### TODOs
+- [ ] Alec - Get Rafia access to `deepclean` boxes at detector sites
+
 ## 03-09-2023
 ### Summary of last week's activities
 Issues with Hanford cluster slowed down some progress this week.
