@@ -32,6 +32,8 @@ Current status of path to publication:
     - SNR scheduling following the example of the LVK paper reference above. Start with higher SNR distribution to get the network in a good area of parameter space, then temper to "true" distribution through the course of training
     - Injection augmentation: in order to get the network to learn that signals in both IFOs must be both coincident and coherent, randomly zero-out the projected waveform of one IFO pre-injection (looks like a BBH but isn't coincident), and randomly swap one IFO from some pairs of injected waveforms (coincident things that like BBHs, but aren't coherent). Mark these augmented waveforms as 0s.
 
+Alec will be called away to work primarily on DeepClean for the next week or two, but will get infer PR in before pausing heavy dev work.
+
 ### TODOs
 - [ ] Alec - Get Rafia access to `deepclean` boxes at detector sites
 
