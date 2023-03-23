@@ -12,6 +12,32 @@ Documenting progress and issues from each week and planning tasks for the follow
 # Full Notes
 ## 03-16-2023
 ### Summary of last week's activities
+Will ran another hyperparameter sweep successfully, produced roughly 2x SV compared to original parameters.
+- Still well short of SV from existing pipelines, but planned training augmentations should help to improve performance
+- Would like to compare to other BBH paper, but need to evaluate against their mass distribution, which is U(7, 50)
+- HP search showed that even our best models will perform worse than random guessing according to validation AUROC. This is because we evaluate on a lot of SNR events we don't expect to be able to recover. We should start doing SNR rejection on at least our validation waveform dataset, if not our training waveform dataset as well.
+
+Alec working on finishing distributed inference PR.
+- Have implementation working, required reimplementing dataloading to get true asynchronous behavior
+- Ran with 8 GPUs, saw linear 4x improvement over 2 GPU throughput (1h20m down to 20m for 8-10 days worth of background)
+- Writing tests to verify everything is correct
+- Trying to run with Will's best performing HP search model to verify that the predictions come out sane, but having trouble getting condor jobs scheduled at LHO. Will re-run at LLO
+- Ethan made a [PR to this branch](https://github.com/alecgunny/BBHNet/pull/5) to pull testing segments during background generation that Alec needs to merge. Then with tests this PR should be done.
+
+Noted discrepancy in how pipelines report their performance in the catalog paper: real events are reported with the FAR for the corresponding decision statistic, but VTs are calculated using the threshold `p_astro > 0.5`, for which a corresponding FAR is not provided. Ethan thinks he can re-run the pipeline VT estimates using FAR thresholds to get a better comparison with our pipeline.
+
+### Plans for next week
+- Fix waveform data used during validation to get more meaningful estimate of performance
+- Re-compute pipeline VT estimates using FAR thresholds
+- Implement SNR scheduling and injection augmentations to improve robustness to glitches and lower SNR events
+- Implement U(7, 50) mass distribution and the relevant log normal `(m1, m2)` pairs from the catalogue paper as pre-computed FAR-vs-SV curves in the vizapp, showing other pipelines' performance as individual points
+- Finish testing distributed inference PR to get it merged
+
+### TODOs
+- [ ] Alec - Get Rafia access to `deepclean` boxes at detector sites
+
+## 03-16-2023
+### Summary of last week's activities
 
 Not much progress to report, competing projects and LVK meeting getting in the way. Most important changes are fixes to AUROC calculation, background data loading, sensitivity calculation, and visualization app contained in [#318](../../pull/318) and [Will's PR against that branch](https://github.com/alecgunny/BBHNet/pull/3/files).
 
