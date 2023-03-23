@@ -9,8 +9,10 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [03/16/2023](#03-16-2023)
 
+[03/23/2023](#03-23-2023)
+
 # Full Notes
-## 03-16-2023
+## 03-23-2023
 ### Summary of last week's activities
 Will ran another hyperparameter sweep successfully, produced roughly 2x SV compared to original parameters.
 - Still well short of SV from existing pipelines, but planned training augmentations should help to improve performance
