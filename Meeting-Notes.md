@@ -12,6 +12,44 @@ Documenting progress and issues from each week and planning tasks for the follow
 [03/23/2023](#03-23-2023)
 
 # Full Notes
+## 03-30-2023
+### Summary of last week's activities
+#### Training
+- Reverted to using 15/15 log normal distribution during training
+    - Still need to implement some form of scheduling
+- As discussed in [#319](../../issues/319), Ethan implemented SNR flooring to validation waveforms. Well trained model now performs better than random.
+    - E.g. here's the best performing hyper parameters from Will's last HP search ![Fixed AUROC curve](https://files.slack.com/files-tmb/T6RPRPG92-F051AFS3BDF-e61458ab81/71456860-2c56-4880-87ab-aed566472be1_480.png)
+
+- Ethan implemented training injection channel swapping augmentation outlined in [#318](../../issues/318)
+    - Improved validation AUROC at all thresholds compared to no-swapping, but test-time sensitive volume performs worse (SV down from 3.5 to 2.3 Gpc^3) ![AUROC vs. background curves](https://files.slack.com/files-pri/T6RPRPG92-F050V6G3DSS/34bf1323-fe28-4777-bb1c-bd2f71d96a96.png)
+    - Needs hyperparameter search, but not useful unless validation metric actually correlates with test performance
+    - Possible that using new SNR distribution mitigates usefulness of AUROC metric - measuring performance below loudest background, but not going to operate there
+        - Potentially validated by the fact that _recall_ vs. just glitches performs better with no swapping in these runs ![recall vs. glitches curves](https://files.slack.com/files-pri/T6RPRPG92-F050V6STQDU/9de84a78-387e-435c-bbac-665bf1212b3a.png)
+        - Glitches are contained in validation background, so no extra data here, but recall at specificity=1 gives us fraction of events over loudest background, where we expect to operate
+    - Need to do a full run with a few validation metrics of interest, then do inference with checkpoints to see which correlate best
+    - Once we have a good metric for new validation data distribution, re-run HP search on new augmentation parameters
+- Found bug where we are measuring sensitive distance wrt detector frame parameters, not source frame ([#325](../../pull/325))
+    - Also messing up units in `n_eff` and variance calculation
+    - Fixing this improves sensitive volume estimates drastically - brings Will's best HP search model up from 3.5 to 13.1 Gpc^3 on the ~10 day background dataset
+
+#### Inference
+- Distributed inference now working ([#308](../../pull/308)), running on 62 days worth of background in ~30 minutes using 8 V100 GPUs
+    - Still only at ~70% GPU saturation, could add more clients to improve throughput further
+- Running with Will's best model from the HP search produces SV of 6.9 Gpc^3
+    - As expected, some drop off due to longer background
+- Alec re-ran whole pipeline with similar HP parameters, achieved model with ~7.1 Gpc^3
+- Needs more extensive unit testing to validate that data is being iterated/postprocessed correctly, but sanity checks show most things are working as expected
+    - Ethan working on contributing some of these tests/fixes [here](https://github.com/alecgunny/BBHNet/pull/6)
+
+### Plans for next week
+- Folks working on presentations for April APS meeting - aiming to finish by end-of-week for P&P approval
+- Training run with multiple validation metrics for running validation/test metric correlation analysis
+- Validating distributed inference code to get new pipeline merged
+- Fixing vizapp to work with distributed inference code
+
+### TODOs
+- [ ] Alec - Get Rafia access to `deepclean` boxes at detector sites
+
 ## 03-23-2023
 ### Summary of last week's activities
 Will ran another hyperparameter sweep successfully, produced roughly 2x SV compared to original parameters.
