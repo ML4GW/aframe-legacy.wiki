@@ -28,6 +28,9 @@ Taken a couple weeks off of meeting for APS.
         - Bilby's pdf implementation for the conditional mass distribution was not properly normalized, so when we importance sampled we had to normalize the weights explicitly by dividing by the sum of _all_ the weights (including the rejected parameters)
         - We chose to make the lower mass limit 10 solar masses to keep most of the signal SNR in our input kernel. This meant that for priors like the MDC prior (where the mass extended down to 7 solar masses), we had _no_ samples and so our results were skewed
     - For the time being, plan is to always normalize by the sum of the weights to be safe and switch to using the MDC prior (or possibly the End O3 prior with the lower mass limit moved to 7). If we have a sufficiently well behaved prior, we could switch back to just normalizing by `num_injections`, but we can cross that bridge once everything is nailed down.
+
+<img src="https://drive.google.com/uc?export=view&id=1UWoMulMIYnZ-SXtt59XJWrmX1S84mFee" width=400></img>
+
 - Distributed inference PR ([#308](../../pull/308)) merged into `inference-overhaul` branch
     - Now saves rejected parameters during waveform generation to be used in sensitive volume calculation
 
