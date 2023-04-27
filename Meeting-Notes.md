@@ -12,6 +12,52 @@ Documenting progress and issues from each week and planning tasks for the follow
 [03/23/2023](#03-23-2023)
 
 # Full Notes
+## 04-27-2023
+### Summary of last week's activities
+Taken a couple weeks off of meeting for APS.
+
+#### Training
+- Ethan implemented channel swapping/muting augmentations for training ([#328](../../pull/328))
+- Ethan implementing ML4GW overhauls for SNR scheduling and more robust augmentation pipeline ([ML4GW/#48](https://github.com/ML4GW/ml4gw/pull/48), [ML4GW#49](https://github.com/ML4GW/ml4gw/pull/49), [ML4GW#50](https://github.com/ML4GW/ml4gw/pull/50))
+
+#### Inference
+- Fully fleshed out issues with sensitive volume calculation:
+    - End O3 prior had two large flaws
+        - Bilby's pdf implementation for the conditional mass distribution was not properly normalized, so when we importance sampled we had to normalize the weights explicitly by dividing by the sum of _all_ the weights (including the rejected parameters)
+        - We chose to make the lower mass limit 10 solar masses to keep most of the signal SNR in our input kernel. This meant that for priors like the MDC prior (where the mass extended down to 7 solar masses), we had _no_ samples and so our results were skewed
+    - For the time being, plan is to always normalize by the sum of the weights to be safe and switch to using the MDC prior (or possibly the End O3 prior with the lower mass limit moved to 7). If we have a sufficiently well behaved prior, we could switch back to just normalizing by `num_injections`, but we can cross that bridge once everything is nailed down.
+- Distributed inference PR ([#308](../../pull/308)) merged into `inference-overhaul` branch
+    - Now saves rejected parameters during waveform generation to be used in sensitive volume calculation
+
+### Plans for next week
+#### Training
+- Build out more robust SNR scheduling and augmentation pipeline using new ML4GW components ([gist by Ethan here](https://gist.github.com/EthanMarx/cd2f291799025011674e9094ea4f46f4), crude drawing from meeting below)
+
+<img src="https://drive.google.com/uc?export=view&id=1ktoYkoHo7tJCVj00aBdHlas1SxHS1ruB" width="300"></img>
+
+- Now that sensitive volume calculation is working, do large scale validation metric experiment to see which ones correlate with sensitive volume best
+    - Do inference on timeslides of validation background, then pool for "events", then compute recall wrt to highest event?
+        - Probably won't provide enough coincident glitches
+    - Do _just_ permutations of coincident validation glitches?
+        - Look at existing runs and see how our network output distributions compare between pure background, single glitch, and coincident glitches
+    - Keep looking at AUROC-adjacent metrics?
+
+#### Inference
+- Vizapp improvements
+    - Integrate new waveform generation/inference APIs into vizapp ([#330](../../pull/330), also fixes some inference issues that arose from last minute changes to waveform generation API
+    - Data tab summarizing training and test data distributions
+    - Performance tab summarizing training/validation histories as well as test sensitive volume estimates vs. FAR for multiple distributions
+    - Analysis tab that shows more information on background events and has more robust inspection (Q-scans, saliency maps, etc.)
+    - Overall aesthetic improvements - larger text, image download tools, etc.
+    - See all ideas discussed in meeting at APS in note below
+
+<img src="https://drive.google.com/uc?export=view&id=1OJIAkHSKpgzrCmZDJcK3PZCJt-acxFvb" width=400></img>
+
+### TODOs
+- [ ] Alec send link for Nautilus cluster sign-up via Slack
+
+
+
 ## 03-30-2023
 ### Summary of last week's activities
 #### Training
