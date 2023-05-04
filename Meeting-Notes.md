@@ -13,7 +13,51 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [04/27/2023](#04-27-2023)
 
+[05/04/2023](#05-04-2023)
+
 # Full Notes
+## 05-04-2023
+### Summary of last week's activities
+- Beginning overhaul of vizapp to utilize new inference APIs and improved sensitive volume calculation ([#330](../../pull/330)). Example of main sensitive distance plot summarizing performance of each run is
+
+<img src="https://drive.google.com/uc?export=view&id=1w_Y8WhXZuFdDQt0bt_vsEp3_o3x5cA7W" width=400></img>
+
+- Ethan mocked up example of end-to-end data augmentation module [here](https://gist.github.com/EthanMarx/1d3ece3e3469dd63bf4575e9ebd84423)
+
+### Plans for next week
+Main plans for next week will be getting online deployment off the ground. Other sections mentioned below are just for noting future plans, and may be pursued as time allows.
+
+#### Online Deployment
+Given that O4 will be starting soon, decided it's high priority to get _something_ to start producing triggers to start getting eyes on pipeline. Discussed necessary steps below and organized them into a [milestone](../../milestone/11)
+- Run on live data, not replays
+- Copy over DeepClean deployment code for collecting frames and launching training jobs
+    - How do we know which frames are usable as training data
+        - Query segments
+    - Omicron
+        - Where do the triggers live?
+- How do we pick a trigger threshold?
+    - Timeslide 1 day worth of background from held out data and use loudest event as FAR 1/day threshold
+- Run local, non-IaaS inference to start with
+    - Where would it live? On DeepClean boxes?
+    - How do we recognize bad data?
+    - Integrate GraceDB triggers
+        - https://gracedb.ligo.org/documentation/rest.html
+    - Run at >=1024Hz for trigger times
+
+#### Training
+- Alec - Implement SNR scheduler and integrate with Ethan's augmentation module above
+- Ethan - Build validation metrics for validation/test metric correlation experiment
+- Will - Run large HP sweep once we have all parameters in and have a metric we're confident in
+
+#### Inference
+- Finish vizapp overhaul, fork from new structure contained in [#330](../../pull/330). Consult image from last week for plots included in each page.
+    - Will - data summary page
+    - Alec - performance summary page
+    - Ethan - Results analysis page
+
+### TODOs
+None
+
 ## 04-27-2023
 ### Summary of last week's activities
 Taken a couple weeks off of meeting for APS.
@@ -59,7 +103,7 @@ Taken a couple weeks off of meeting for APS.
 <img src="https://drive.google.com/uc?export=view&id=1OJIAkHSKpgzrCmZDJcK3PZCJt-acxFvb" width=400></img>
 
 ### TODOs
-- [ ] Alec send link for Nautilus cluster sign-up via Slack
+- [X] Alec send link for Nautilus cluster sign-up via Slack
 
 
 
