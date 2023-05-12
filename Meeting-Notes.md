@@ -15,7 +15,32 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [05/04/2023](#05-04-2023)
 
+[05/11/2023](#05-11-2023)
+
 # Full Notes
+## 05-11-2023
+### Summary of last week's activities
+- Initial work on building online deployment as true microservice ([#338](../../pull/338) and [#339](../../pull/339))
+    - Decided given the amount of work involved, it made more sense to begin with a static model trained using existing pipeline on ER15 data and deploy manually, re-running as necessary
+    - Will give us initial infrastructure and weak points that we can integrate into true production deployment in parallel with algorithm development
+    - Discussed that biggest computational challenge will be building background on each retraining of model to establish detection statistic threshold for a given FAR
+        - Will need to be able to achieve FAR of > 1/day to get attention of searches
+        - Will be useful to think of ways to build background once at start of run that we can then use online
+            - One idea is to reintroduce normalization, to make units more objective (how many standard deviations over the mean of the last N seconds has the mean of the last second of outputs been?)
+            - Could simulate by building threshold at start of O3, then verifying that FARs remain consistent when using threshold across rest of run
+- Ethan updating config to train model on ER15 data ([#340](../../pull/340)), seemed to run pretty easily and achieve decent results
+    - Running inference at time of writing
+- Alec writing simple online deployment code based off of DeepClean implementation ([#341](../../pull/341))
+
+### Plans for next week
+- Talk with searches about getting BBHNet triggers in non-production GraceDB
+    - If we do this, we'll want to come up with a better name. Discussing internally and hoping to come to a decision next week
+- Get online deployment running and begin submitting triggers
+- Return to offline development work to improve model performance
+
+### TODOs
+- [ ] Reach out to searches group and figure out requirements for getting BBHNet added
+
 ## 05-04-2023
 ### Summary of last week's activities
 - Beginning overhaul of vizapp to utilize new inference APIs and improved sensitive volume calculation ([#330](../../pull/330)). Example of main sensitive distance plot summarizing performance of each run is
