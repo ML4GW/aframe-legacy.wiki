@@ -17,7 +17,36 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [05/11/2023](#05-11-2023)
 
+[05/25/2023](#05-25-2023)
+
 # Full Notes
+## 05-25-2023
+### Summary of last week's activities
+Renamed from BBHNet to aframe based off [ranked choice poll](https://www.rcv123.org/results/1raf3bMpcaEY4gvVchiV4X/n5Q1vBugVmxchrxd8GVtRN).
+- Will submitted [ticket to GraceDB](https://git.ligo.org/computing/gracedb/server/-/issues/298) to get online alerts added to Playground
+    - Alec created [online deployment branch](../../pull/341) for generating online observations, but network went stale after ~1 week and re-training has been bottlenecked by segfault issues with glitch generation, so model is offline for now.
+- Alec investigated correlations between test sensitive distance (SD) and various validation metrics by running inference with 24 checkpoints from a particular training run.
+    - Evaluated 4 combinations of background and signal
+        - Background: just coincident validation glitches, or using timeslides of validation background data
+        - Signal: Validation waveforms evaluated using pre-sampled sky parameters, or validation waveforms averaged over 10 different samples of sky parameters. In each case, waveforms had their SNR rescaled to be minimum 4 before evaluation.
+    - Validation metrics were either recall (fraction of signals above loudest noise event), or area under the ROC curve (AUROC) at different max FPR thresholds.
+    - Results shown below, with the y-axis in all plots being test sensitive distance and the x-axis being the corresponding validation metric at each epoch. Each group's correlation coefficient is superimposed over it in text. Measured against sensitive distances at 3 different values of test false alarm rate, indicated in the title of the top left plot in each image.
+
+<img src="https://drive.google.com/uc?export=view&id=1Qor-jlcGT0KFtc3BuscyAjujfaozf1Ty" width=250></img>
+<img src="https://drive.google.com/uc?export=view&id=1Qor-jlcGT0KFtc3BuscyAjujfaozf1Ty" width=250></img>
+https://drive.google.com/file/d/1oqZ-0q1zV3q1-e_WovDWg25YydLGQqOs/view?usp=share_link
+- PRs to merge
+    - [renaming to `aframe`](../../pull/345)
+    - [dedicated augmentation module and SNR scheduler](../../pull/347)
+        - [Ethan's PR](https://github.com/alecgunny/BBHNet/pull/10) to this branch fixing augmentation bug and adding tests
+    - Timeslide validat
+
+### Plans for next week
+
+### TODOs
+- [ ] 
+
+
 ## 05-11-2023
 ### Summary of last week's activities
 - Initial work on building online deployment as true microservice ([#338](../../pull/338) and [#339](../../pull/339))
