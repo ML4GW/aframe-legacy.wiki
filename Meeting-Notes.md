@@ -25,26 +25,47 @@ Documenting progress and issues from each week and planning tasks for the follow
 Renamed from BBHNet to aframe based off [ranked choice poll](https://www.rcv123.org/results/1raf3bMpcaEY4gvVchiV4X/n5Q1vBugVmxchrxd8GVtRN).
 - Will submitted [ticket to GraceDB](https://git.ligo.org/computing/gracedb/server/-/issues/298) to get online alerts added to Playground
     - Alec created [online deployment branch](../../pull/341) for generating online observations, but network went stale after ~1 week and re-training has been bottlenecked by segfault issues with glitch generation, so model is offline for now.
+    - Need to make some changes to field names in JSON event files
 - Alec investigated correlations between test sensitive distance (SD) and various validation metrics by running inference with 24 checkpoints from a particular training run.
     - Evaluated 4 combinations of background and signal
         - Background: just coincident validation glitches, or using timeslides of validation background data
         - Signal: Validation waveforms evaluated using pre-sampled sky parameters, or validation waveforms averaged over 10 different samples of sky parameters. In each case, waveforms had their SNR rescaled to be minimum 4 before evaluation.
     - Validation metrics were either recall (fraction of signals above loudest noise event), or area under the ROC curve (AUROC) at different max FPR thresholds.
     - Results shown below, with the y-axis in all plots being test sensitive distance and the x-axis being the corresponding validation metric at each epoch. Each group's correlation coefficient is superimposed over it in text. Measured against sensitive distances at 3 different values of test false alarm rate, indicated in the title of the top left plot in each image.
-
 <img src="https://drive.google.com/uc?export=view&id=1Qor-jlcGT0KFtc3BuscyAjujfaozf1Ty" width=250></img>
-<img src="https://drive.google.com/uc?export=view&id=1Qor-jlcGT0KFtc3BuscyAjujfaozf1Ty" width=250></img>
-https://drive.google.com/file/d/1oqZ-0q1zV3q1-e_WovDWg25YydLGQqOs/view?usp=share_link
+<img src="https://drive.google.com/uc?export=view&id=1oqZ-0q1zV3q1-e_WovDWg25YydLGQqOs" width=250></img>
+<img src="https://drive.google.com/uc?export=view&id=1VrGpt_XpPJABEmFH5dhzlSeVFAjPhzME" width=250></img>
+    - Timeslide validation at lower FPR thresholds shows strongest correlation, not perfect but at least some noise comes from shortness of test livetime (~2 months)
+    - Double glitches just tend to grossly underestimate performance, which we thought might be helpful as a lower bound setter, but it turns out not to be the behavior you want to explicitly optimizer for.
+    - Going to implement timeslide-based validation using AUROC@1e-3 as our standard for the time being until we can gather more evidence.
 - PRs to merge
     - [renaming to `aframe`](../../pull/345)
     - [dedicated augmentation module and SNR scheduler](../../pull/347)
         - [Ethan's PR](https://github.com/alecgunny/BBHNet/pull/10) to this branch fixing augmentation bug and adding tests
-    - Timeslide validat
+    - Timeslide validation (no PR yet and needs some testing, but Alec has code working)
+- Decided order should go
+    - Merge `aframe` renaming
+    - Alec merge Ethan's PR to his fork off of the batch augmentation branch
+    - Rebase merged batch augmentation branch on top of renamed `main`, merge it
+    - Rebase timeslide validation on top of all of these
+- Discussed Will's paper draft, decided will probably make sense to break up into two papers
+    - One simple and straightforward, aimed at GW practitioners and in particular other search pipelines. Summarizes how pipeline works and results it achieved, with some overview of how we managed to avoid pitfalls of other ML applications
+    - One more in-depth on design philosophy and motivating things more from first principles, aimed at a broader audience and in particular ML practitioners who are interested in getting involved to cover the requisite background and things that need to be understood about why applying ML in this field is trickier than it seems.
+    - Need to start stripping out content from Will's draft and deciding what will go where.
 
 ### Plans for next week
+Will had a great [post in Slack](https://fastml.slack.com/archives/C02MCT1G53Q/p1684948629814269) outlining short, near, and long-term plans, with some further discussion in the comments.
+
+- Get the PRs outlined above merged, then launch a hyperparameter search over the weekend that includes parameters of newly added training functionality
+- Depending on results of HP search
+    - Begin building summary plots to include in paper
+    - Begin cleaning up and [standardizing code](../../issues/348)
+    - Figure out a way to get apples-to-apples comparison with other BBH paper
+        - Either train around MDC data and make MDC submission, or build test dataset around MDC training times then apply their model
+- Segfaults during glitch generation are holding back online deployment for now, but might not be a priority if we're trying to get paper results out the door. At some point will need to simplify this code and avoid duplicate downloading noted by Ethan in [#346](../../issues/346)
 
 ### TODOs
-- [ ] 
+- [ ] Create issue outlining changes to JSON fields that need to go in to online deployment branch
 
 
 ## 05-11-2023
@@ -68,7 +89,7 @@ https://drive.google.com/file/d/1oqZ-0q1zV3q1-e_WovDWg25YydLGQqOs/view?usp=share
 - Return to offline development work to improve model performance
 
 ### TODOs
-- [ ] Reach out to searches group and figure out requirements for getting BBHNet added
+- [X] Reach out to searches group and figure out requirements for getting BBHNet added
 
 ## 05-04-2023
 ### Summary of last week's activities
