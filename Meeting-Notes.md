@@ -29,16 +29,18 @@ Work this week has been focused on infrastructure developments required to creat
 -  Alec implemented local whitening in the frequency domain. Data will now be whitened by the N previous seconds as opposed to using a fixed whitening filter fit to the training background.
 - ONNX does not support torch ffts, so we needed torchscript support to be able to export the new local whitener with the model - Alec implemented this in hermes.
 -  Alec has implemented chunked data loading so that we can train on multiple discontiguous segments.
-See [#352](../../pull/352)) 
+See [#352](../../pull/352) 
 
 - Initial training run with these changes and analysis of corresponding validation outputs illustrated that things seem to be working
-    - It appeared that for low SNR events, we were performing monotonically better as a function of chirp mass:
+    One interesting tid bit discovered on the call:
+        - It appeared that for low SNR events, we were performing monotonically better as a function of chirp mass:
 
-        <img src="https://drive.google.com/uc?export=view&id=1rznCqdmnS0Z8qJ7RxwxoHTJc0dVDIXAG" width=500 ></img>
+            <img src="https://drive.google.com/uc?export=view&id=1rznCqdmnS0Z8qJ7RxwxoHTJc0dVDIXAG" width=500 ></img>
     
-    - However, we hypothesized that this was due to the fact that we were evaluating the detection statistic of validation signals with the coalescence time in the center. This means that signals with SNR content longer than `kernel_length / 2`, will not be fully seen. When adjusting the evaluation kernel such that all the coalescence time is at the end of the kernel we see the discrepancy disappear. 
+        - However, we hypothesized that this was due to the fact that we were evaluating the detection statistic of validation signals with the coalescence time in the center. This means that signals with SNR content longer than `kernel_length / 2`, will not be fully seen. When adjusting the evaluation kernel such that all the coalescence time is at the end of the kernel we see the discrepancy disappear. 
 
-        <img src="https://drive.google.com/uc?export=view&id=17KMnnkES28xjLH2txYgsFMEHZ0KziZut" width=500 ></img>
+            <img src="https://drive.google.com/uc?export=view&id=17KMnnkES28xjLH2txYgsFMEHZ0KziZut" width=500 ></img>
+        - This is evidence that we may benefit from longer kernel lengths
 
      - Alec ran some additional investigations offline that are outlined in this [slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1686274143374949)
 
