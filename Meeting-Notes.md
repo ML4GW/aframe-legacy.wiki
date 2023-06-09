@@ -19,7 +19,44 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [05/25/2023](#05-25-2023)
 
+[06/08/2023](#06-08-2023)
+
 # Full Notes
+## 06-08-2023
+### Summary of last week's activities
+
+Work this week has been focused on infrastructure developments required to create a submission to [ML MDC mock data challenge](https://github.com/gwastro/ml-mock-data-challenge-1)
+-  Alec implemented local whitening in the frequency domain. Data will now be whitened by the N previous seconds as opposed to using a fixed whitening filter fit to the training background.
+-  Alec has implemented chunked data loading so that we can train on multiple discontiguous segments.
+See [#352](../../pull/352)) 
+
+- Initial training run with these changes and analysis of corresponding validation outputs illustrated that things seem to be working
+    - It appeared that for low SNR events, we were performing monotonically better as a function of chirp mass:
+
+        <img src="https://drive.google.com/uc?export=view&id=1rznCqdmnS0Z8qJ7RxwxoHTJc0dVDIXAG" width=500 ></img>
+    
+    - However, we hypothesized that this was due to the fact that we were evaluating the detection statistic of validation signals with the coalescence time in the center. This means that signals with SNR content longer than `kernel_length / 2`, will not be fully seen. When adjusting the evaluation kernel such that all the coalescence time is at the end of the kernel we see the discrepancy disappear. 
+
+        <img src="https://drive.google.com/uc?export=view&id=17KMnnkES28xjLH2txYgsFMEHZ0KziZut" width=500 ></img>
+
+     - Alec ran some additional investigations offline that are outlined in this [slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1686274143374949)
+
+Will opened a PR that adds the dynamic input normalization layer used by the AresGW group (DAIN) [#354](../../pull/354), and ran some experiments using the old whitening and dataloading scheme. Loss curves for that run can be found in this [slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1686265112799029)
+
+### Plans for next week
+Will had a great [post in Slack](https://fastml.slack.com/archives/C02MCT1G53Q/p1684948629814269) outlining short, near, and long-term plans, with some further discussion in the comments.
+
+- Get the PRs outlined above merged, then launch a hyperparameter search over the weekend that includes parameters of newly added training functionality
+- Depending on results of HP search
+    - Begin building summary plots to include in paper
+    - Begin cleaning up and [standardizing code](../../issues/348)
+    - Figure out a way to get apples-to-apples comparison with other BBH paper
+        - Either train around MDC data and make MDC submission, or build test dataset around MDC training times then apply their model
+- Segfaults during glitch generation are holding back online deployment for now, but might not be a priority if we're trying to get paper results out the door. At some point will need to simplify this code and avoid duplicate downloading noted by Ethan in [#346](../../issues/346)
+
+### TODOs
+- [ ] Create issue outlining changes to JSON fields that need to go in to online deployment branch
+
 ## 05-25-2023
 ### Summary of last week's activities
 Renamed from BBHNet to aframe based off [ranked choice poll](https://www.rcv123.org/results/1raf3bMpcaEY4gvVchiV4X/n5Q1vBugVmxchrxd8GVtRN).
