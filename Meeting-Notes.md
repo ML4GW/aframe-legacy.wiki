@@ -27,6 +27,7 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 Work this week has been focused on infrastructure developments required to create a submission to [ML MDC mock data challenge](https://github.com/gwastro/ml-mock-data-challenge-1)
 -  Alec implemented local whitening in the frequency domain. Data will now be whitened by the N previous seconds as opposed to using a fixed whitening filter fit to the training background.
+- ONNX does not support torch ffts, so we needed torchscript support to be able to export the new local whitener with the model - Alec implemented this in hermes.
 -  Alec has implemented chunked data loading so that we can train on multiple discontiguous segments.
 See [#352](../../pull/352)) 
 
@@ -41,21 +42,17 @@ See [#352](../../pull/352))
 
      - Alec ran some additional investigations offline that are outlined in this [slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1686274143374949)
 
-Will opened a PR that adds the dynamic input normalization layer used by the AresGW group (DAIN) [#354](../../pull/354), and ran some experiments using the old whitening and dataloading scheme. Loss curves for that run can be found in this [slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1686265112799029)
+Will opened a PR that adds the dynamic input normalization (DAIN) layer used by the AresGW group [#354](../../pull/354), and ran some experiments using the old whitening and dataloading scheme. Loss curves for that run can be found in this [slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1686265112799029)
 
 ### Plans for next week
-Will had a great [post in Slack](https://fastml.slack.com/archives/C02MCT1G53Q/p1684948629814269) outlining short, near, and long-term plans, with some further discussion in the comments.
+1. Continue focus on infrastructure developments that enable us to make an MDC submission
+    - Alec’s first naive implementation of a snapshotter that incorporates the new local whitening scheme was extremely slow due to the fact that we have to unfold multiple 10 second kernels. Solution is to use an N second window to whiten the entire batch.
+2. Begin development of Vizapp so we can diagnose failure modes
 
-- Get the PRs outlined above merged, then launch a hyperparameter search over the weekend that includes parameters of newly added training functionality
-- Depending on results of HP search
-    - Begin building summary plots to include in paper
-    - Begin cleaning up and [standardizing code](../../issues/348)
-    - Figure out a way to get apples-to-apples comparison with other BBH paper
-        - Either train around MDC data and make MDC submission, or build test dataset around MDC training times then apply their model
-- Segfaults during glitch generation are holding back online deployment for now, but might not be a priority if we're trying to get paper results out the door. At some point will need to simplify this code and avoid duplicate downloading noted by Ethan in [#346](../../issues/346)
 
 ### TODOs
-- [ ] Create issue outlining changes to JSON fields that need to go in to online deployment branch
+- [ ] Beginning to think about standardizing nomenclature used in the repository [#348](../../issues/348)
+
 
 ## 05-25-2023
 ### Summary of last week's activities
