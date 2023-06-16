@@ -21,7 +21,36 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [06/08/2023](#06-08-2023)
 
+[06/15/2023](#06-15-2023)
+
 # Full Notes
+## 06-15-2023
+### Summary of last week's activities
+
+* Continued focus on infrastructure development to be able to make submission to ML-MDC. 
+     * Alec trained a model on O3a data near MDC testing period, generated MDC injection set, and ran inference
+     * Working on running evaluation script and getting a result 
+
+* Development of revamped visualization app that performs live injection and inference
+    * Discovered odd discrepancy between torch inference and triton based inference. In short, torch based inference was not triggering to the same degree as triton inference on certain background events.
+
+    <img src="https://drive.google.com/uc?export=view&id=17YYRj_r8fMreNDl21Xafq44OAw84NftN" height=200 width=300 ></img>
+    <img src="https://drive.google.com/uc?export=view&id=1xW4707sK5mZmah3XQcHcFDQqFVAPzSd_" height=200 width=300 ></img>
+    
+    <img src="https://drive.google.com/uc?export=view&id=1jyxH7kaktt6ER1heCWX_5ndgATg9Mf0h" height=200 width=300 ></img>
+    <img src="https://drive.google.com/uc?export=view&id=15LqRxHNmK2TQQfWrP_ENNmJWWVatfEXV" height=200 width=300 ></img>
+    
+    * The whitened data seen by the torch vs triton models was slightly off - Need to determine if this difference is due to the data, or the model
+
+    * Discovered another artifact where some signal outputs where creating vertical clusters - Possibly related to the above issue.
+
+    <img src="https://drive.google.com/uc?export=view&id=1kRwNA6KS5j7jxBXS28PnoCzwdPO9C8uj" height=300 width=600 ></img>
+
+### Plans for next week
+* Arrive at a metric on the MDC data
+* Iron out torch vs triton discrepancies 
+* Continued development of vizapp
+
 ## 06-08-2023
 ### Summary of last week's activities
 
