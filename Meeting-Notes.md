@@ -28,6 +28,7 @@ Documenting progress and issues from each week and planning tasks for the follow
 ### Summary of last week's activities
 
 * Continued focus on infrastructure development to be able to make submission to ML-MDC. 
+     * Finalized implementation of Local whitening during training as well as inference - In short, the new snapshotter keeps state for the kernel and data used to whiten the kernel
      * Alec trained a model on O3a data near MDC testing period, generated MDC injection set, and ran inference
      * Working on running evaluation script and getting a result 
 
@@ -40,7 +41,8 @@ Documenting progress and issues from each week and planning tasks for the follow
     <img src="https://drive.google.com/uc?export=view&id=1jyxH7kaktt6ER1heCWX_5ndgATg9Mf0h" height=200 width=300 ></img>
     <img src="https://drive.google.com/uc?export=view&id=15LqRxHNmK2TQQfWrP_ENNmJWWVatfEXV" height=200 width=300 ></img>
     
-    * The whitened data seen by the torch vs triton models was slightly off - Need to determine if this difference is due to the data, or the model
+    * Hard to see, but there is a slight difference in the whitened data seen by the torch vs triton models
+    * Need to determine if the NN output difference is due to this weird data discrepancy, or the model (e.g. some precision issue)
 
     * Discovered another artifact where some signal outputs where creating vertical clusters - Possibly related to the above issue.
 
