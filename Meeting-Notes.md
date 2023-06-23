@@ -57,9 +57,6 @@ standard aframe SD calculation (i.e. no chirp distance sampling, use hopeless sn
 * Get to the bottom of torch vs triton discrepancy
 * Continue pursuing MDC comparison
 
-
-
-# Full Notes
 ## 06-15-2023
 ### Summary of last week's activities
 
