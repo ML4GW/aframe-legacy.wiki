@@ -23,6 +23,36 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [06/15/2023](#06-15-2023)
 
+[06/22/2023](#06-22-2023)
+
+# Full Notes
+## 06-15-2023
+### Summary of last week's activities
+
+* Main focus was on running experiments to compare our algorithm with the MDC
+   * Ethan approached the problem by implementing the MDC prior and chirp distance calculation in the aframe framework
+<img src="https://drive.google.com/uc?export=view&id=1PqvfDi9r48O8udqD5-E_S4SBiJDfJx61" height=200 width=300 ></img>
+        * Will produced some comparisons of the chirp mass, chirp distance and m1 / m2 distributions between our implementation
+        and the samples produced by the MDC code and everything looks consistent. (See plots [here] (https://drive.google.com/drive/folders/1gkjE7eoMvryDlNt2h0UQ8QXIrMPAFWnp)
+
+        * While analyzing output of run, discovered discrepancy between local torch and triton inference
+
+   2. Alec continued the approach of playing by the MDC papers rules, and using their data generation and evaluation script code
+
+
+    
+    * Hard to see, but there is a slight difference in the whitened data seen by the torch vs triton models
+    * Need to determine if the NN output difference is due to this weird data discrepancy, or the model (e.g. some precision issue)
+
+    * Discovered another artifact where some signal outputs where creating vertical clusters - Possibly related to the above issue.
+
+    <img src="https://drive.google.com/uc?export=view&id=1kRwNA6KS5j7jxBXS28PnoCzwdPO9C8uj" height=300 width=600 ></img>
+
+### Plans for next week
+* Arrive at a metric on the MDC data
+* Iron out torch vs triton discrepancies 
+* Continued development of vizapp
+
 # Full Notes
 ## 06-15-2023
 ### Summary of last week's activities
