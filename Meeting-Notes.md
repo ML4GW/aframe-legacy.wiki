@@ -30,28 +30,33 @@ Documenting progress and issues from each week and planning tasks for the follow
 ### Summary of last week's activities
 
 * Main focus was on running experiments to compare our algorithm with the MDC
-   * Ethan approached the problem by implementing the MDC prior and chirp distance calculation in the aframe framework
-<img src="https://drive.google.com/uc?export=view&id=1PqvfDi9r48O8udqD5-E_S4SBiJDfJx61" height=200 width=300 ></img>
+   * Ethan approached the problem by implementing the MDC prior and chirp distance calculation in the aframe framework. See [#361](../../pull/361)  
+
+        (Sensitive Distance (MPC) vs FAR (months ^-1)
+
+        <img src="https://drive.google.com/uc?export=view&id=1PqvfDi9r48O8udqD5-E_S4SBiJDfJx61" height=300 width=440 ></img>
         * Will produced some comparisons of the chirp mass, chirp distance and m1 / m2 distributions between our implementation
-        and the samples produced by the MDC code and everything looks consistent. (See plots [here] (https://drive.google.com/drive/folders/1gkjE7eoMvryDlNt2h0UQ8QXIrMPAFWnp)
+        and the samples produced by the MDC code and everything looks consistent. (See plots [here](https://drive.google.com/drive/folders/1gkjE7eoMvryDlNt2h0UQ8QXIrMPAFWnp))
 
-        * While analyzing output of run, discovered discrepancy between local torch and triton inference
+        * While analyzing output of run, discovered discrepancy between local torch and triton inference - could mean above results are not to be trusted
 
-   2. Alec continued the approach of playing by the MDC papers rules, and using their data generation and evaluation script code
+   * Alec continued the approach of playing by the MDC papers rules, and using their data generation and evaluation script code.
+    <img src="https://drive.google.com/uc?export=view&id=1pQghBqXXpOKvOqs6v5Ht_xg_qQsgMsHn" height=300 width=440></img>
 
+    While the above result is worse than Ethan's result, the acceptance window for events was 0.125 seconds, while Ethan's analysis essentially had an infinite acceptance window. Alec saw that increasing that window to 0.3 led to an increase of sensitive distance to 1290 Mpc. Additionally, Ethan's run was trained for longer, and saw validation score improvements.
 
-    
-    * Hard to see, but there is a slight difference in the whitened data seen by the torch vs triton models
-    * Need to determine if the NN output difference is due to this weird data discrepancy, or the model (e.g. some precision issue)
+* A couple of inference code bugs were squashed in Ethan's MDC data branch (linked above):
+    1. Removing bogus events from the first `psd_length` seconds of data. 
+    2. An edge case where some timeshifts were failing to complete for certain segments
 
-    * Discovered another artifact where some signal outputs where creating vertical clusters - Possibly related to the above issue.
-
-    <img src="https://drive.google.com/uc?export=view&id=1kRwNA6KS5j7jxBXS28PnoCzwdPO9C8uj" height=300 width=600 ></img>
+* Will is going to pursue an experiment that uses a uniform in volume distribution (as opposed to a uniform in _comoving_ volume) under the 
+standard aframe SD calculation (i.e. no chirp distance sampling, use hopeless snr cut, etc.) and see if this accounts for discrepancies.
 
 ### Plans for next week
-* Arrive at a metric on the MDC data
-* Iron out torch vs triton discrepancies 
-* Continued development of vizapp
+* Get to the bottom of torch vs triton discrepancy
+* Continue pursuing MDC comparison
+
+
 
 # Full Notes
 ## 06-15-2023
