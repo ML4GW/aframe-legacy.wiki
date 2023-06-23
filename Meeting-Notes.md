@@ -41,6 +41,7 @@ Documenting progress and issues from each week and planning tasks for the follow
         * While analyzing output of run, discovered discrepancy between local torch and triton inference - could mean above results are not to be trusted
 
    * Alec continued the approach of playing by the MDC papers rules, and using their data generation and evaluation script code.
+
     <img src="https://drive.google.com/uc?export=view&id=1pQghBqXXpOKvOqs6v5Ht_xg_qQsgMsHn" height=300 width=440></img>
 
     While the above result is worse than Ethan's result, the acceptance window for events was 0.125 seconds, while Ethan's analysis essentially had an infinite acceptance window. Alec saw that increasing that window to 0.3 led to an increase of sensitive distance to 1290 Mpc. Additionally, Ethan's run was trained for longer, and saw validation score improvements.
