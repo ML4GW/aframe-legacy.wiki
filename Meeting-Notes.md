@@ -25,6 +25,8 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [06/22/2023](#06-22-2023)
 
+[07/20/2023](#07-20-2023)
+
 # Full Notes
 ## 07-20-2023
 ### Summary of last week's activities
