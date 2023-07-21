@@ -36,7 +36,7 @@ Documenting progress and issues from each week and planning tasks for the follow
         - At this point, given what we know about the flaws in the MDC sensitive distance calculation, we have no real plans to use it outside of comparison purposes for this one paper
         - Given that and the fact that we have code for directly evaluating on the MDC datasets, we'll just start doing that going forward for comparisons, but report our "real" numbers using the end O3 r+p distribution, with events distributed uniformly in comoving volume. This framework will be one of the contributions of whatever paper we write.
     - As such the plan moving forward will be:
-        - Get the code for doing [inference on MDC data](../../pulls/368) merged into `mdc-dev` branch
+        - Get the code for doing [inference on MDC data](../../pull/368) merged into `mdc-dev` branch
         - Get `mdc-dev` branch merged into `main`
         - Begin taking multiple views of signals during validation, to account for differences in response to position in kernel, particularly for lower mass events
         - Split out `main` into two branches: one for continuing to produce predictions on MDC data and cleaning up that implementation, the other for stripping out the MDC-specific infrastructure and switching back to end O3 rates and pops
