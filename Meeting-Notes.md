@@ -26,6 +26,44 @@ Documenting progress and issues from each week and planning tasks for the follow
 [06/22/2023](#06-22-2023)
 
 # Full Notes
+## 07-20-2023
+### Summary of last week's activities
+- Attempted direct comparison of evaluation using MDC data/sensitive distance code and using aframe data/sensitive distance code
+    - Still having difficulty aligning the two calculations
+    - At the meeting we agreed that:
+        - At this point, given what we know about the flaws in the MDC sensitive distance calculation, we have no real plans to use it outside of comparison purposes for this one paper
+        - Given that and the fact that we have code for directly evaluating on the MDC datasets, we'll just start doing that going forward for comparisons, but report our "real" numbers using the end O3 r+p distribution, with events distributed uniformly in comoving volume. This framework will be one of the contributions of whatever paper we write.
+    - As such the plan moving forward will be:
+        - Get the code for doing [inference on MDC data](../../pulls/368) merged into `mdc-dev` branch
+        - Get `mdc-dev` branch merged into `main`
+        - Begin taking multiple views of signals during validation, to account for differences in response to position in kernel, particularly for lower mass events
+        - Split out `main` into two branches: one for continuing to produce predictions on MDC data and cleaning up that implementation, the other for stripping out the MDC-specific infrastructure and switching back to end O3 rates and pops
+            - The MDC branch will be used to launch an initial HP search (once we remove hopeless SNR thresholding during validation) to try to achieve SOA on the MDC dataset
+            - The end O3 branch will eventually make it back to `main` to act as our default distribution going forward
+            - Once this is ready and the MDC HP search has completed, run a separate search on this data distribution
+        - Once end O3 makes it back to main, this all will get merged into the `online-deployment` branch to begin re-running our online triggers.
+        - Ethan has an implementation of glitch sampling that will be interesting to run through an HP search as well.
+    - All of this can be visualized by the following diagram of git commits
+
+    <img src="https://drive.google.com/uc?export=view&id=1-J3ZhcJ7sLQ04iLUq2Rpsmm6yfOG3jo4" height=400 ></img>
+
+    - Plan for publication is
+        - Achieve best score possible on MDC for comparison purposes
+        - Introduce our pipeline and present results on that
+        - Compare to sensitive volumes in GWTC-3 paper, with the caveat that these aren't reported with (and often don't even have a definite sense of) corresponding false alarm rates
+    - Plan for deployment is
+        - Get online pipeline running and start producing triggers. Will be the only way to get noticed
+        - In parallel, produce predictions on Reed's O4 MDC for direct comparison to other pipelines
+            - Will is going to take a look at this data to see how it would fit into our framework. We suspect this will likely be more amenable to dataloading/inference structure for MDC data.
+
+    - Immediate next steps
+        - [ ] Review `mdc-infer` and merge into `mdc-dev`
+        - [ ] Update train start/stop times to reflect the fact that MDC `start_offset` flag represents an offset in livetime, not total time (see [this Slack post](https://fastml.slack.com/archives/C02MCT1G53Q/p1689896064132179). MDC test set with `--start-offset $((3600 * 24 * 10))` begins at GPS time 1241443783).
+        - [ ] Final review of `mdc-dev`, merge into `main`
+        - [ ] Validation signal fix on `main`
+        - [ ] Split out MDC branch, fix SNR cutoff
+        - [ ] Launch HP search
+
 ## 06-15-2023
 ### Summary of last week's activities
 
