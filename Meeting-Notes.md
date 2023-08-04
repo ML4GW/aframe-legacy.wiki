@@ -56,6 +56,9 @@ While all of this is happening,
 - [ ] Start putting slides together at start of next week to begin organizing thoughts and story
 - [ ] Start digesting [`p_astro` paper](https://arxiv.org/pdf/1903.06881.pdf) and thinking about how to frame this in our context
 
+One key thing Erik pointed out that's worth making explicit both in this talk and in the paper is that we don't plan on showing any astrophysical results - i.e. we're not running on any zero-lag data.
+Our goal is to lay out a robust proof-of-concept and framework for doing ML-based detection in GW, setting the stage for a follow-up paper describing real astrophysical results.
+
 Other, less pressing action items:
 - Start doc outlining skeletons of various papers/blog posts to come out of this
 - Accelerate code cleanup/robustness improvements
