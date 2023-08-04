@@ -27,7 +27,41 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [07/20/2023](#07-20-2023)
 
+[08/03/2023](#08-03-2023)
+
 # Full Notes
+## 08-03-2023
+Hyperparameter search on MDC data has produced a model that's competitive with SOA results. Given this, plan to present to CBC West call on Aug 15th to share initial findings and solicit feedback for methods paper and organizing a review committee. Key figures of merit we'd like to show are:
+- Sensitive distance vs. FAR for best performing model on MDC dataset. Compare with [submitted results](https://zenodo.org/record/7107410) from original MDC
+- Sensitive distance vs. FAR for best performing model on 1-year worth of aframe-generated end O3 rates+pops prior timeslides. Include importance sampling to [GWTC-3 mass combinations](https://arxiv.org/pdf/2111.03606.pdf) (figure 6), and plot horizontal lines for "Any" values from that plot (top left).
+- Sensitive distance vs. FAR for best performing end O3 model on 2-months worth of aframe-generated timeslides from 1-week taken from intermittent months after training period (e.g. 1, 3, 6, 9 months) to show how performance changes over time and infer retraining period.
+- Latency vs. inference sampling rate at different batch sizes for online timing comparison.
+    - At some point, investigate trend in relationship between inference sampling rate and sensitivity
+
+Action items required to get us there:
+- Alec will keep running MDC HP search until EOD tomorrow
+    - [ ] Before then, run inference with new best performing model to see if gains are real and get data for first figure of merit
+- [ ] Will starts putting together branch for generating end O3 training dataset and training on it
+    - [ ] Set `fftlength` for both training and inference to 2.5s to mitigate train/inference variance disparity
+    - [ ] Start a training run using best HP params from MDC model for comparison
+    - [ ] Either Will or Alec launch HP search on remaining available GPUs on DGX boxes
+- [ ] In parallel, Alec will launch generation of 1-year worth of end O3 timeslide data from 1 month after training period
+- [ ] After HP search has run, at start of next week, take best performing model and run it on 2 months of 1 year dataset to sanity check
+    - [ ] If results look reasonable, launch 1-year inference run
+- [ ] While 1-year run goes, Ethan start generating interval datasets
+    - [ ] Once 1-year run completes, launch inference jobs on interval datasets
+- [ ] Alec do online benchmarking using in-memory model, possibly converting to TensorRT if time allows
+
+While all of this is happening,
+- [ ] Start putting slides together at start of next week to begin organizing thoughts and story
+- [ ] Start digesting [`p_astro` paper](https://arxiv.org/pdf/1903.06881.pdf) and thinking about how to frame this in our context
+
+Other, less pressing action items:
+- Start doc outlining skeletons of various papers/blog posts to come out of this
+- Accelerate code cleanup/robustness improvements
+- Explore impact of inference sampling rate on sensitivity
+- Reach out to AresGW team for evaluation HDF5 file for direct comparison in paper
+
 ## 07-20-2023
 ### Summary of last week's activities
 - Attempted direct comparison of evaluation using MDC data/sensitive distance code and using aframe data/sensitive distance code
