@@ -40,15 +40,15 @@ Hyperparameter search on MDC data has produced a model that's competitive with S
 
 Action items required to get us there:
 - Alec will keep running MDC HP search until EOD tomorrow
-    - [ ] Before then, run inference with new best performing model to see if gains are real and get data for first figure of merit
-- [ ] Will starts putting together branch for generating end O3 training dataset and training on it
-    - [ ] Set `fftlength` for both training and inference to 2.5s to mitigate train/inference variance disparity
-    - [ ] Start a training run using best HP params from MDC model for comparison
-    - [ ] Either Will or Alec launch HP search on remaining available GPUs on DGX boxes
+    - [x] Before then, run inference with new best performing model to see if gains are real and get data for first figure of merit
+- [x] Will starts putting together branch for generating end O3 training dataset and training on it
+    - [x] Set `fftlength` for both training and inference to 2.5s to mitigate train/inference variance disparity
+    - [x] Start a training run using best HP params from MDC model for comparison
+    - [x] Either Will or Alec launch HP search on remaining available GPUs on DGX boxes
 - [ ] In parallel, Alec will launch generation of 1-year worth of end O3 timeslide data from 1 month after training period
 - [ ] After HP search has run, at start of next week, take best performing model and run it on 2 months of 1 year dataset to sanity check
     - [ ] If results look reasonable, launch 1-year inference run
-- [ ] While 1-year run goes, Ethan start generating interval datasets
+- [x] While 1-year run goes, Ethan start generating interval datasets
     - [ ] Once 1-year run completes, launch inference jobs on interval datasets
 - [ ] Alec do online benchmarking using in-memory model, possibly converting to TensorRT if time allows
 
