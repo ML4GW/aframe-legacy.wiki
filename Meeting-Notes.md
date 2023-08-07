@@ -45,8 +45,8 @@ Action items required to get us there:
     - [x] Set `fftlength` for both training and inference to 2.5s to mitigate train/inference variance disparity
     - [x] Start a training run using best HP params from MDC model for comparison
     - [x] Either Will or Alec launch HP search on remaining available GPUs on DGX boxes
-- [ ] In parallel, Alec will launch generation of 1-year worth of end O3 timeslide data from 1 month after training period
-- [ ] After HP search has run, at start of next week, take best performing model and run it on 2 months of 1 year dataset to sanity check
+- [x] In parallel, Alec will launch generation of 1-year worth of end O3 timeslide data from 1 month after training period
+- [x] After HP search has run, at start of next week, take best performing model and run it on 2 months of 1 year dataset to sanity check
     - [ ] If results look reasonable, launch 1-year inference run
 - [x] While 1-year run goes, Ethan start generating interval datasets
     - [ ] Once 1-year run completes, launch inference jobs on interval datasets
