@@ -47,13 +47,13 @@ Action items required to get us there:
     - [x] Either Will or Alec launch HP search on remaining available GPUs on DGX boxes
 - [x] In parallel, Alec will launch generation of 1-year worth of end O3 timeslide data from 1 month after training period
 - [x] After HP search has run, at start of next week, take best performing model and run it on 2 months of 1 year dataset to sanity check
-    - [ ] If results look reasonable, launch 1-year inference run
+    - [x] If results look reasonable, launch 1-year inference run
 - [x] While 1-year run goes, Ethan start generating interval datasets
-    - [ ] Once 1-year run completes, launch inference jobs on interval datasets
+    - [x] Once 1-year run completes, launch inference jobs on interval datasets
 - [ ] Alec do online benchmarking using in-memory model, possibly converting to TensorRT if time allows
 
 While all of this is happening,
-- [ ] Start putting slides together at start of next week to begin organizing thoughts and story
+- [x] Start putting slides together at start of next week to begin organizing thoughts and story
 - [ ] Start digesting [`p_astro` paper](https://arxiv.org/pdf/1903.06881.pdf) and thinking about how to frame this in our context
 
 One key thing Erik pointed out that's worth making explicit both in this talk and in the paper is that we don't plan on showing any astrophysical results - i.e. we're not running on any zero-lag data.
