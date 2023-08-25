@@ -29,7 +29,47 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [08/03/2023](#08-03-2023)
 
+[08/24/2023](#08-24-2023)
+
 # Full Notes
+## 08-24-2023
+Discussed remaining tasks and best course of action for reaching publication of initial aframe paper. Decided that main figures of merit should be:
+
+_**Main Section**_ (probably in this order)
+1. Table showing comparison of $p_{\text{astro}}$ thresholded sensitive volumes for aframe and GWTC-3 pipelines
+2. Grid plot showing aframe's sensitive *volume* (not distance) vs. FAR for each of the 4 main mass combinations (35/35, 35/20, 20/20, 20/10), with $p_{\text{astro}}$ values plotted as horizontal lines (including aframe's)
+3. Sensitive volume vs. time for Ethan's interval datasets
+4. Online latency vs. inference sampling rate plot
+
+_**Methods Section**_ (in no particular order)
+1. Will's experiments showing impact of inference sampling rate on sensitive volume
+2. Grid plot showing comparison of sensitive volume achieved on the timeslides from 1-month after the training period vs. that achieved over Ethan's interval datasets.
+3. ML Mock Data Challenge results/brief discussion on issues there
+4. Various diagrams illustrating the aframe training and inference pipelines
+
+To get there, there are a few outstanding action items, which can be roughly broken up into 3 categories.
+### 1. Remaining results
+- [ ] Ethan will train models using the week before his interval test sets to see how that impacts performance over time
+- [ ] Will will take another look at how sensitive distance scales over time for each of the mass combinations
+- [ ] Alec will re-run `ml4gw` projection vs. bilby benchmarking
+- [ ] Everyone will take a look at [PyCBC's](https://arxiv.org/pdf/1606.03939.pdf) $p_{\text{astro}}$ implementation and one of us will try to implement on one of our results
+- [ ] Once all code is ready, run an HP search with all augmentations turned off to get a sense of advantage
+
+### 2. Code merges, implemented on dedicated branch for paper
+- [ ] Seeding for dataset generation to ensure reproducibility
+- [ ] Ethan's interval runs
+- [ ] Will's inference sampling rate experiments
+- [ ] MDC train dataset generation and inference
+- [ ] Online benchmarking code
+- [ ] `ml4gw` benchmarking code (last two probably in same `benchmarking` project)
+- [ ] Replace `vizapp` with plotting code, stripping out `vizapp` components necessary for generating plot data from raw data
+- [ ] Add ability to apply vetoes when generating plots
+- [ ] Once everything is in, do a full re-run to ensure results are reproducible
+
+### 3. Paper
+- [ ] Alec will write draft intro
+- [ ] Ethan working on data, augmentations, and SV in methods section
+
 ## 08-03-2023
 Hyperparameter search on MDC data has produced a model that's competitive with SOA results. Given this, plan to present to CBC West call on Aug 15th to share initial findings and solicit feedback for methods paper and organizing a review committee. Key figures of merit we'd like to show are:
 - Sensitive distance vs. FAR for best performing model on MDC dataset. Compare with [submitted results](https://zenodo.org/record/7107410) from original MDC
