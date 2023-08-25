@@ -54,6 +54,7 @@ To get there, there are a few outstanding action items, which can be roughly bro
 - [ ] Alec will re-run `ml4gw` projection vs. bilby benchmarking
 - [ ] Everyone will take a look at [PyCBC's](https://arxiv.org/pdf/1606.03939.pdf) $p_{\text{astro}}$ implementation and one of us will try to implement on one of our results
 - [ ] Once all code is ready, run an HP search with all augmentations turned off to get a sense of advantage
+- [ ] Begin producing online triggers and get connected to GraceDB Playground
 
 ### 2. Code merges, implemented on dedicated branch for paper
 - [ ] Seeding for dataset generation to ensure reproducibility
