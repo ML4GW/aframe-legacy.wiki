@@ -50,7 +50,7 @@ _**Methods Section**_ (in no particular order)
 To get there, there are a few outstanding action items, which can be roughly broken up into 3 categories.
 ### 1. Remaining results
 - [ ] Ethan will train models using the week before his interval test sets to see how that impacts performance over time
-- [ ] Will will take another look at how sensitive distance scales over time for each of the mass combinations
+- [x] Will will take another look at how sensitive distance scales over time for each of the mass combinations
 - [ ] Alec will re-run `ml4gw` projection vs. bilby benchmarking
 - [ ] Everyone will take a look at [PyCBC's](https://arxiv.org/pdf/1606.03939.pdf) $p_{\text{astro}}$ implementation and one of us will try to implement on one of our results
 - [ ] Once all code is ready, run an HP search with all augmentations turned off to get a sense of advantage
