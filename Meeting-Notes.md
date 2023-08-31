@@ -68,8 +68,8 @@ To get there, there are a few outstanding action items, which can be roughly bro
 - [ ] Once everything is in, do a full re-run to ensure results are reproducible
 
 ### 3. Paper
-- [ ] Alec will write draft intro
-- [ ] Ethan working on data, augmentations, and SV in methods section
+- [x] Alec will write draft intro
+- [x] Ethan working on data, augmentations, and SV in methods section
 
 ## 08-03-2023
 Hyperparameter search on MDC data has produced a model that's competitive with SOA results. Given this, plan to present to CBC West call on Aug 15th to share initial findings and solicit feedback for methods paper and organizing a review committee. Key figures of merit we'd like to show are:
