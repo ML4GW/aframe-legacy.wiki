@@ -37,9 +37,9 @@ Documenting progress and issues from each week and planning tasks for the follow
 ## 08-31-2023
 Paper text is being worked on online in parallel with code development. In meeting, mainly discussed outstanding code issues required to re-run all experiments to generate "final" results
 - Data generation
-    - [ ] Setting seeds during data generation
+    - [x] Setting seeds during data generation
     - [ ] Switching to using [open segments](https://github.com/ML4GW/mldatafind/pull/42) for background
-    - [ ] Switch to 8s waveforms to avoid tail end of signal getting tacked on to coalescence
+    - [x] Switch to 8s waveforms to avoid tail end of signal getting tacked on to coalescence
     - Once these fixes are in, generate:
         - [ ] 1-year dataset
         - [ ] Interval datasets
