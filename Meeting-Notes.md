@@ -31,7 +31,42 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [08/24/2023](#08-24-2023)
 
+[08/31/2023](#08-31-2023)
+
 # Full Notes
+## 08-31-2023
+Paper text is being worked on online in parallel with code development. In meeting, mainly discussed outstanding code issues required to re-run all experiments to generate "final" results
+- Data generation
+    - [ ] Setting seeds during data generation
+    - [ ] Switching to using [open segments](https://github.com/ML4GW/mldatafind/pull/42) for background
+    - [ ] Switch to 8s waveforms to avoid tail end of signal getting tacked on to coalescence
+    - Once these fixes are in, generate:
+        - [ ] 1-year dataset
+        - [ ] Interval datasets
+        - [ ] A separate 2-month dataset for smaller experiments (using different seed from 1-year dataset)
+        - [ ] MDC test set with parameters as close as possible to AresGW paper, explicitly record command
+- Training
+    - [ ] Seed everything in training
+        - See if we can find a utility for this, otherwise follow instructions [here](https://pytorch.org/docs/stable/notes/randomness.html)
+        - Note that this will require a slight reformatting of the `ml4gw` dataloader in order to allow for [multiprocessed dataloading to be deterministic](https://pytorch.org/docs/stable/notes/randomness.html)
+    - [ ] Fix bug in validation where predictions on different injection views are being aggregated incorrectly
+- Inference
+    - [ ] Switch to an inference sampling rate of 4
+
+The final set of experiments we'll need to run, and which we should have pipelines for, are:
+- Vanilla sandbox with 1 year worth of background (1-year dataset)
+- Intervals, both with initial model and with retraining (or fine-tuning)
+- Do inference on 1-year with median and worst non-nan hyperparameters from search to show benefit of search
+- Sandbox 1-year trained using a different seed
+- Inference sampling rate comparisons (using 2 month-background dataset)
+- Sandbox with all augmentations turned off
+- MDC
+
+### Computing a `p_astro`
+Will has done a lot of good work trying to construct posteriors on the foreground and background counts described in [this paper](https://arxiv.org/abs/1606.03939) for developing a `p_astro` in the context of aframe, but without clearer steps from any of the pipelines we're having difficulty getting things to come out sensible. Next steps here are to:
+- Reach out to someone from one of the pipelines directly to see if we can get 30 minutes of their time to have them walk us through how they go about this. Preferably PyCBC since it seems simpler, but if no one on the group call tomorrow has any contacts on that team we'll reach out to Cody with GstLAL
+- If the implementation will take anything more than a notebook cell, put this on hold for a follow up paper where we actually run over 0-lag O3 data
+
 ## 08-24-2023
 Discussed remaining tasks and best course of action for reaching publication of initial aframe paper. Decided that main figures of merit should be:
 
