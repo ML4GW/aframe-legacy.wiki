@@ -38,7 +38,7 @@ Documenting progress and issues from each week and planning tasks for the follow
 Paper text is being worked on online in parallel with code development. In meeting, mainly discussed outstanding code issues required to re-run all experiments to generate "final" results
 - Data generation
     - [x] Setting seeds during data generation
-    - [ ] Switching to using [open segments](https://github.com/ML4GW/mldatafind/pull/42) for background
+    - [x] Switching to using [open segments](https://github.com/ML4GW/mldatafind/pull/42) for background
     - [x] Switch to 8s waveforms to avoid tail end of signal getting tacked on to coalescence
     - Once these fixes are in, generate:
         - [ ] 1-year dataset
