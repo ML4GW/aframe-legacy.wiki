@@ -1,4 +1,4 @@
-# BBHNet weekly sync meeting notes
+# Aframe weekly sync meeting notes
 Documenting progress and issues from each week and planning tasks for the following week
 
 ### Quick reference
@@ -46,10 +46,10 @@ Paper text is being worked on online in parallel with code development. In meeti
         - [ ] A separate 2-month dataset for smaller experiments (using different seed from 1-year dataset)
         - [ ] MDC test set with parameters as close as possible to AresGW paper, explicitly record command
 - Training
-    - [ ] Seed everything in training
+    - [x] Seed everything in training
         - See if we can find a utility for this, otherwise follow instructions [here](https://pytorch.org/docs/stable/notes/randomness.html)
         - Note that this will require a slight reformatting of the `ml4gw` dataloader in order to allow for [multiprocessed dataloading to be deterministic](https://pytorch.org/docs/stable/notes/randomness.html)
-    - [ ] Fix bug in validation where predictions on different injection views are being aggregated incorrectly
+    - [x] ~~Fix bug in validation where predictions on different injection views are being aggregated incorrectly~~ Actual issue came from how the PSD was being calculated. This was corrected by changing the averaging method to "median".
 - Inference
     - [ ] Switch to an inference sampling rate of 4
 
