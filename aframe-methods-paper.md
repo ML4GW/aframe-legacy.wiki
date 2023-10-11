@@ -4,7 +4,7 @@ Note: all of these analyses should be launched from the [`paper`](https://github
 
 **TODO**: Does this need to be rebased on main before we launch?
 
-### **Task1**
+### **Task 1**
 
 * A full end to end run of the pipeline. 
 * This will be used to create performance plot comparing w/ MF pipelines
