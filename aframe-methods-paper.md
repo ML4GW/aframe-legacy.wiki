@@ -11,9 +11,9 @@ Note: all of these analyses should be launched from the [`paper`](https://github
 
 
 ```
-cluster: 
-datadir: 
-rundir: 
+cluster: LHO dgx1
+datadir: /home/ethan.marx/aframe/methods-paper-data/
+rundir: /home/ethan.marx/aframe/methods-paper-main-run/
 ```
 
 ### **Task 2**
