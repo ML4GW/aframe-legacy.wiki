@@ -11,6 +11,7 @@ Note: all of these analyses should be launched from the [`paper`](https://github
 
 
 ```
+global_seed: 42
 cluster: LHO dgx1
 datadir: /home/ethan.marx/aframe/methods-paper-data/
 rundir: /home/ethan.marx/aframe/methods-paper-main-run/
