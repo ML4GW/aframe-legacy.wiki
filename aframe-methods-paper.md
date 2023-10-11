@@ -1,0 +1,54 @@
+# Analyses for `aframe` Methods Paper
+
+Note: all of these analyses should be launched from the [`paper`](https://github.com/ML4GW/aframe/tree/paper) branch. 
+
+**TODO**: Does this need to be rebased on main before we launch?
+
+### **Task1**
+
+* A full end to end run of the pipeline. 
+* This will be used to create performance plot comparing w/ MF pipelines
+
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
+
+### **Task 2**
+* Another end to end run, only difference being the [`global_seed`](https://github.com/ML4GW/aframe/blob/main/projects/sandbox/pyproject.toml#L22) set in the config. 
+* Will be used to illustrate robustness/reproducibility of pipeline w.r.t seeding
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
+
+### **Task 3**
+* Launched via `pinto run` inside the [`longevity`](https://github.com/ML4GW/aframe/tree/paper/projects/longevity) project.
+* This will:
+    1. Create testing and training datasets at various intervals throughout the run
+    2. Train and evaluate a new model at each interval 
+    3. Evaluate model from Task **1** above on interval testing set
+
+* IMPORTANT: Ensure that the [`original_model_repo_dir`](https://github.com/ML4GW/aframe/blob/paper/projects/longevity/pyproject.toml#L138) configuration variable for the inference job points to the `model_repo` produced by the training run of [Task 1](Task-1) above.
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
+
+
+### **Task 4**
+TODO: review and merge https://github.com/ML4GW/aframe/pull/415
+* Using model from [Task 1](#Task-1), re-run inference changing only the `inference_sampling_rate` parameter
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
+
