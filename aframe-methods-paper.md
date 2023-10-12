@@ -54,3 +54,12 @@ datadir:
 rundir: 
 ```
 
+### **Task 5 **
+TODO: Train and Test using MDC prior and testing set
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
+
