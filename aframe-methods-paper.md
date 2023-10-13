@@ -54,7 +54,7 @@ datadir:
 rundir: 
 ```
 
-### **Task 5 **
+### **Task 5**
 TODO: Train and Test using MDC prior and testing set
 
 ```
@@ -63,3 +63,20 @@ datadir:
 rundir: 
 ```
 
+### **Task 6**
+Launch run with median hyperparameters
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
+
+### **Task 7**
+Launch run with worst non-nan hyperparameters
+
+```
+cluster: 
+datadir: 
+rundir: 
+```
