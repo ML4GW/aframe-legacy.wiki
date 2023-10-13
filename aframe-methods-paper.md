@@ -58,6 +58,7 @@ rundir:
 TODO: Train and Test using MDC prior and testing set
 
 ```
+global_seed:
 cluster: 
 datadir: 
 rundir: 
@@ -67,6 +68,7 @@ rundir:
 Launch run with median hyperparameters
 
 ```
+global_seed:
 cluster: 
 datadir: 
 rundir: 
@@ -76,6 +78,7 @@ rundir:
 Launch run with worst non-nan hyperparameters
 
 ```
+global_seed:
 cluster: 
 datadir: 
 rundir: 
