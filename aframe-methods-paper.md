@@ -22,10 +22,10 @@ rundir: /home/ethan.marx/aframe/methods-paper-main-run/
 * Will be used to illustrate robustness/reproducibility of pipeline w.r.t seeding
 
 ```
-global_seed:
-cluster: 
-datadir:
-rundir: 
+global_seed: 84
+cluster: LHO dgx1
+datadir: /home/ethan.marx/aframe/methods-paper-data/
+rundir: /home/ethan.marx/aframe/methods-paper-main-run-reseeded/
 ```
 
 ### **Task 3**
