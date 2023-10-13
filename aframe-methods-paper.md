@@ -2,7 +2,7 @@
 
 Note: all of these analyses should be launched from the [`paper`](https://github.com/ML4GW/aframe/tree/paper) branch. 
 
-**TODO**: Does this need to be rebased on main before we launch?
+~~**TODO**: Does this need to be rebased on main before we launch?~~ Done
 
 ### **Task 1**
 
