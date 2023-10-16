@@ -40,9 +40,8 @@ rundir: /home/ethan.marx/aframe/methods-paper-main-run-reseeded/
 * IMPORTANT: Ensure that the [`original_model_repo_dir`](https://github.com/ML4GW/aframe/blob/paper/projects/longevity/pyproject.toml#L138) configuration variable for the inference job points to the `model_repo` produced by the training run of [Task 1](Task-1) above.
 
 ```
-cluster: 
-datadir: 
-rundir: 
+cluster: LHO
+rundir/datadir: /home/ethan.marx/aframe/methods-paper-intervals
 ```
 
 
