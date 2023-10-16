@@ -4,7 +4,7 @@ Note: all of these analyses should be launched from the [`paper`](https://github
 
 ~~**TODO**: Does this need to be rebased on main before we launch?~~ Done
 
-### **Task 1**
+### **Task 1** COMPLETE
 
 * A full end to end run of the pipeline. 
 * This will be used to create performance plot comparing w/ MF pipelines
@@ -17,7 +17,7 @@ datadir: /home/ethan.marx/aframe/methods-paper-data/
 rundir: /home/ethan.marx/aframe/methods-paper-main-run/
 ```
 
-### **Task 2**
+### **Task 2** COMPLETE
 * Another end to end run, only difference being the [`global_seed`](https://github.com/ML4GW/aframe/blob/main/projects/sandbox/pyproject.toml#L22) set in the config. 
 * Will be used to illustrate robustness/reproducibility of pipeline w.r.t seeding
 
