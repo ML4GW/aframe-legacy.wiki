@@ -45,7 +45,7 @@ rundir:
 
 
 ### **Task 4**
-TODO: review and merge https://github.com/ML4GW/aframe/pull/415
+TODO: review and merge https://github.com/ML4GW/aframe/pull/435
 * Using model from [Task 1](#Task-1), re-run inference changing only the `inference_sampling_rate` parameter
 
 ```
