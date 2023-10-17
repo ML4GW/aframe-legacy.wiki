@@ -31,6 +31,7 @@ rundir: /home/ethan.marx/aframe/methods-paper-main-run-reseeded/
 ```
 
 ### **Task 3**
+IN PROGRESS
 * Launched via `pinto run` inside the [`longevity`](https://github.com/ML4GW/aframe/tree/paper/projects/longevity) project.
 * This will:
     1. Create testing and training datasets at various intervals throughout the run
@@ -46,6 +47,7 @@ rundir/datadir: /home/ethan.marx/aframe/methods-paper-intervals
 
 
 ### **Task 4**
+IN PROGRESS
 TODO: ~review and merge https://github.com/ML4GW/aframe/pull/435~ Done
 * Using model from [Task 1](#Task-1), re-run inference changing only the `inference_sampling_rate` parameter
 
