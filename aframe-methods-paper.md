@@ -46,13 +46,14 @@ rundir/datadir: /home/ethan.marx/aframe/methods-paper-intervals
 
 
 ### **Task 4**
-TODO: review and merge https://github.com/ML4GW/aframe/pull/435
+TODO: ~review and merge https://github.com/ML4GW/aframe/pull/435~ Done
 * Using model from [Task 1](#Task-1), re-run inference changing only the `inference_sampling_rate` parameter
 
 ```
-cluster: 
-datadir: 
-rundir: 
+global seed: 42
+cluster: LLO
+datadir: /home/william.benoit/aframe/methods-paper-two-month-dataset
+rundir: /home/william.benoit/aframe/methods-paper-inference-rates
 ```
 
 ### **Task 5**
