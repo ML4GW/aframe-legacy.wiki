@@ -48,6 +48,7 @@ rundir/datadir: /home/ethan.marx/aframe/methods-paper-intervals
 
 ### **Task 4**
 IN PROGRESS
+
 TODO: ~review and merge https://github.com/ML4GW/aframe/pull/435~ Done
 * Using model from [Task 1](#Task-1), re-run inference changing only the `inference_sampling_rate` parameter
 
