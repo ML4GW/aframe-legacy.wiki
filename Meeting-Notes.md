@@ -80,9 +80,9 @@ Paper text is being worked on online in parallel with code development. In meeti
     - [x] Switching to using [open segments](https://github.com/ML4GW/mldatafind/pull/42) for background
     - [x] Switch to 8s waveforms to avoid tail end of signal getting tacked on to coalescence
     - Once these fixes are in, generate:
-        - [ ] 1-year dataset
-        - [ ] Interval datasets
-        - [ ] A separate 2-month dataset for smaller experiments (using different seed from 1-year dataset)
+        - [x] 1-year dataset
+        - [x] Interval datasets
+        - [x] A separate 2-month dataset for smaller experiments (using different seed from 1-year dataset)
         - [ ] MDC test set with parameters as close as possible to AresGW paper, explicitly record command
 - Training
     - [x] Seed everything in training
@@ -90,7 +90,7 @@ Paper text is being worked on online in parallel with code development. In meeti
         - Note that this will require a slight reformatting of the `ml4gw` dataloader in order to allow for [multiprocessed dataloading to be deterministic](https://pytorch.org/docs/stable/notes/randomness.html)
     - [x] ~~Fix bug in validation where predictions on different injection views are being aggregated incorrectly~~ Actual issue came from how the PSD was being calculated. This was corrected by changing the averaging method to "median".
 - Inference
-    - [ ] Switch to an inference sampling rate of 4
+    - [x] Switch to an inference sampling rate of 4
 
 The final set of experiments we'll need to run, and which we should have pipelines for, are:
 - Vanilla sandbox with 1 year worth of background (1-year dataset)
