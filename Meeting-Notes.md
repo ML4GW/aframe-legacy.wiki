@@ -33,7 +33,46 @@ Documenting progress and issues from each week and planning tasks for the follow
 
 [08/31/2023](#08-31-2023)
 
+[10/19/2023](#10-19-2023)
+
 # Full Notes
+## 10-19-2023
+Finishing final production experiments for paper.
+- Headline results/re-seeded
+    - Both produced nearly identical performance - good
+    - Both had dips at lowest FARs, seems indicative of loud background events
+    - Questions/AIs:
+        - [ ] How to present performance comparison ([#439](../../issues/439))? Plot over one another? Ratio? Percent difference? Difference in terms of number of standard deviations away?
+        - [ ] [#440](../../issues/440) What are these loud background events? Are they the same for each? What happens when we apply vetoes?
+- Inference sampling rate
+    - Results came out mostly as expected
+    - Questions/AIs:
+        - [ ] [#439](../../issues/439) again
+- Intervals/Longevity
+    - Fine-tuning produced models that rarely out-performed the initial model on the same validation set
+    - Ethan's running trainings from scratch to compare, but preliminary results indicate they'll come out roughly the same
+    - Could indicate that initial training is good enough for extended deployment
+    - Means fluctuations over time are just the result of local noise levels
+    - Curious why all interval runs have lower validation AUROC than initial training run, but there are too many variables at play here to sort out, and it's not worth the time before publication. From-scratch results are conclusive enough for us
+    - Questions/AIs
+        - [ ] Wait for Ethan's current runs to complete and then draw conclusions ([#443](../../issues/443))
+        - [ ] Compare our fluctuations in sensitivity over O3 to those experienced by other pipelines. Are they similar?
+- Offline throughput
+    - [#442](https://github.com/ML4GW/aframe/issues/442) outlines how we should compare our offline throughput per GPU to [Eliu's](https://arxiv.org/pdf/2012.08545.pdf) from 2017
+    - This paper is worth comparing to because outside of topline results, we're also outlining for a software platform for BBH detection, and this is the only other paper I'm aware of that attempts something similar
+    - Questions/AIs
+        - [ ] We don't know if the server stats for our current 1-year and 2-month runs correspond to 7 or 8 GPUs, so once Ethan is done with his retraining runs on Hanford Alec will re-run these using all 8 GPUs to compare their total throughputs.
+- Code Alec needs to get into paper branch
+    - [ ] MDC inference ([#444](../../issues/444))
+    - [ ] Online latency vs. throughput benchmarking ([#445](../../issues/445))
+    - [ ] ml4gw projection / SNR rescaling benchmarking/comparison to bilby ([#446](../../issues/446))
+
+Next steps beyond this are
+- Get online deployment going again
+    - [ ] Alec to take some initial stabs at implementing some of our inference changes since the last one, hand off to Will mid-next week to take over and get a training run going. ([#447](../../issues/447))
+
+
+
 ## 08-31-2023
 Paper text is being worked on online in parallel with code development. In meeting, mainly discussed outstanding code issues required to re-run all experiments to generate "final" results
 - Data generation
