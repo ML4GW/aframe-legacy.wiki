@@ -70,13 +70,14 @@ rundir:
 ```
 
 ### **Task 6**
+IN PROGRESS
 Launch run with median hyperparameters
 
 ```
-global_seed:
-cluster: 
-datadir: 
-rundir: 
+global_seed: 42
+cluster: LHO
+datadir: /home/ethan.marx/aframe/methods-paper-data/
+rundir: /home/william.benoit/aframe/methods-paper-median-run/
 ```
 
 ### **Task 7**
