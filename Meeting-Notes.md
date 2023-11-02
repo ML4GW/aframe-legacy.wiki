@@ -42,6 +42,7 @@ Documenting progress and issues from each week and planning tasks for the follow
 Sensitive volume over time run.
 - We saw that at the most significant FARs, there were periods where the original model was outperforming the retrained model
 - Hypothesis: Periods where there the original model out performs the retrained model correspond to periods where the glitch rate of the original training period is higher than the glitch rate of the retrained period. The rational being that b/c the original model was able to train on more glitches, it was more robust.
+
 <img src="https://drive.google.com/uc?export=view&id=1y3aG4_ruVh2LbYqpiNm1NnoMsacq70Pm" width=500 ></img>
 
 - Our intuition that the retrained model should perform better is exhibited when we look at slightly lower FARs:
