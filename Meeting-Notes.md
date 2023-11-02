@@ -41,13 +41,15 @@ Documenting progress and issues from each week and planning tasks for the follow
 ## 11-2-2023
 Sensitive volume over time run.
 - We saw that at the most significant FARs, there were periods where the original model was outperforming the retrained model
-- Hypothesis: Periods where there the original model out performs the retrained model correspond to periods where the glitch rate of the original training period is higher than the glitch rate of the retrained period. The rational being that b/c the original model was able to train on more glitches, it was more robust. There is some evidence of this when looking at the glitch rates.
+- Hypothesis: Periods where there the original model out performs the retrained model correspond to periods where the glitch rate of the original training period is higher than the glitch rate of the retrained period. The rational being that b/c the original model was able to train on more glitches, it was more robust. There is some evidence of this by looking at the glitch rate ratio vs the SV ratio:
+
+<iframe src="https://drive.google.com/file/d/12Hxswm22J34-jUj4WrDBgakPU1GXXYH2/preview" width="640" height="480" allow="autoplay"></iframe>
 
 - Our intuition that the retrained model should perform better is exhibited when we look at slightly lower FARs. Possible that uncertainty in our FAR estimate at the most significant FAR's is the culprit.
 
 Consensus: In the paper we will report our original models performance over time w/o the retrained models performance. This investigation will be left for future work. 
 
-<iframe src="https://drive.google.com/file/d/1QVp-1cdYlfmN5VWu4PJCbqnIQczx8HQ0/preview" width="640" height="480" allow="autoplay"></iframe>
+
 
 
 ## 10-19-2023
