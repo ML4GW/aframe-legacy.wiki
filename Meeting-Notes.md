@@ -47,10 +47,12 @@ Sensitive volume over time run.
 
 - Our intuition that the retrained model should perform better is exhibited when we look at slightly lower FARs. Possible that uncertainty in our FAR estimate at the most significant FAR's is the culprit.
 
+<iframe src="https://drive.google.com/file/d/1CHBMEkARGcO4RuBMMADRlb0prVQgu2sF/preview" width="640" height="480" allow="autoplay"></iframe>
+
 Consensus: In the paper we will report our original models performance over time w/o the retrained models performance. This investigation will be left for future work. 
 
-
-
+TODO: 
+Alec will get benchmarking and MDC code into paper branch. We will need to run this analysis and add plot to paper
 
 ## 10-19-2023
 Finishing final production experiments for paper.
