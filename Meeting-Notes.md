@@ -43,7 +43,7 @@ Sensitive volume over time run.
 - We saw that at the most significant FARs, there were periods where the original model was outperforming the retrained model
 - Hypothesis: Periods where there the original model out performs the retrained model correspond to periods where the glitch rate of the original training period is higher than the glitch rate of the retrained period. The rational being that b/c the original model was able to train on more glitches, it was more robust. There is some evidence of this by looking at the glitch rate ratio vs the SV ratio:
 
-<img src="https://drive.google.com/uc?export=view&id=1CHBMEkARGcO4RuBMMADRlb0prVQgu2sF" style="width: 650px; max-width: 100%; height: auto" />
+<img src="https://drive.google.com/uc?export=view&id=1CHBMEkARGcO4RuBMMADRlb0prVQgu2sF"/>
 
 <img src="https://drive.google.com/file/d/12Hxswm22J34-jUj4WrDBgakPU1GXXYH2/preview" width="640" height="480" allow="autoplay"></img>
 
