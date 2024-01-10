@@ -31,7 +31,7 @@ rundir: /home/ethan.marx/aframe/methods-paper-main-run-reseeded/
 ```
 
 ### **Task 3**
-IN PROGRESS
+COMPLETE
 * Launched via `pinto run` inside the [`longevity`](https://github.com/ML4GW/aframe/tree/paper/projects/longevity) project.
 * This will:
     1. Create testing and training datasets at various intervals throughout the run
@@ -70,7 +70,7 @@ rundir:
 ```
 
 ### **Task 6**
-IN PROGRESS
+COMPLETE
 Launch run with median hyperparameters
 
 ```
