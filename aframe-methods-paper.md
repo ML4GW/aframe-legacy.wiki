@@ -1,3 +1,16 @@
+# Update March 27th, 2024: Re-analysis
+
+After discovering the PSD calculation and validation bugs, new training runs were launched with seeds 21, 168, 336, 672, 1344, 2688, 5376, 10752, and 21504. These models can be found on LHO in `/home/william.benoit/aframe/methods-paper-reseeded-{seed}/`. The model in `/home/william.benoit/aframe/methods-paper-reseeded-10752/` was used for all further analyses.
+
+For testing all of these runs, the data on LHO in `/home/ethan.marx/aframe/methods-paper-data/` was used. This data was generated with `global_seed` set to 42.
+
+For the longevity analysis, the data on LHO in `/home/ethan.marx/aframe/methods-paper-intervals` was used. The inference outputs are on LHO in `/home/william.benoit/aframe/methods-paper-10752-intervals`.
+
+For the inference rate analysis, the data on LLO in `/home/william.benoit/aframe/methods-paper-two-month-dataset` was used. The inference outputs are on LLO in `/home/william.benoit/aframe/methods-paper-10752-inference-rates`.
+
+The zero-lag analysis was run using data from `/home/ethan.marx/aframe/methods-paper-data/` on LHO. The outputs of this run are on LHO in `/home/william.benoit/aframe/methods-paper-10752-zero-lag`.
+
+
 # Analyses for `aframe` Methods Paper
 
 Note: all of these analyses should be launched from the [`paper`](https://github.com/ML4GW/aframe/tree/paper) branch. 
